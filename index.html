@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whale Evolution Fossil Record - Standards Alignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .activity-overview {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .overview-item {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .overview-label {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .selector-container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .state-selector {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+            margin-bottom: 20px;
+        }
+        
+        .state-selector:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .standards-display {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            min-height: 200px;
+            white-space: pre-wrap;
+            font-family: inherit;
+            line-height: 1.6;
+        }
+        
+        .standards-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .standard-item {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .standard-code {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .standard-description {
+            margin-bottom: 10px;
+        }
+        
+        .alignment-note {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .coverage-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .full-coverage {
+            background-color: #00b894;
+            color: white;
+        }
+        
+        .partial-coverage {
+            background-color: #fdcb6e;
+            color: #2d3436;
+        }
+        
+        .related-coverage {
+            background-color: #6c5ce7;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Reading the Fossil Record: Whale Evolution</h1>
+        <p>Standards Alignment Tool for Evolutionary Evidence and Relative Dating</p>
+    </div>
+
+    <div class="activity-overview">
+        <h2>Activity Overview</h2>
+        <p>Students analyze whale fossil evidence to understand shared ancestry, evolutionary change, and extinction patterns. This investigation combines relative dating principles with morphological analysis to explore how the fossil record documents major evolutionary transitions over geological time.</p>
+        
+        <div class="overview-grid">
+            <div class="overview-item">
+                <div class="overview-label">Grade Level</div>
+                High School (9-12)
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Duration</div>
+                85-100 minutes (or 2 class periods)
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Subject Areas</div>
+                Earth Science, Biology, Paleontology
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Key Concepts</div>
+                Fossil evidence, evolutionary relationships, relative dating, extinction patterns
+            </div>
+        </div>
+    </div>
+
+    <div class="selector-container">
+        <h2>Select Your State Standards</h2>
+        <p>Choose your state from the dropdown menu below to see how this activity aligns with your science standards:</p>
+        
+        <select class="state-selector" id="stateSelector" onchange="showStandards()">
+            <option value="">-- Select Your State --</option>
+            <option value="mississippi">Mississippi</option>
+            <option value="ngss">NGSS States (Multi-State)</option>
+            <option value="texas">Texas (TEKS)</option>
+            <option value="california">California</option>
+            <option value="florida">Florida</option>
+            <option value="newyork">New York</option>
+            <option value="virginia">Virginia</option>
+            <option value="northcarolina">North Carolina</option>
+            <option value="georgia">Georgia</option>
+            <option value="ohio">Ohio</option>
+        </select>
+        
+        <div id="standardsDisplay" class="standards-display">
+            Please select a state to view aligned standards.
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            mississippi: {
+                title: "Mississippi Science Standards",
+                standards: [
+                    {
+                        code: "ESS.3.8",
+                        description: "Analyze and interpret the record of shared ancestry, evolution, and extinction as related to natural selection using fossils.",
+                        alignment: "Students directly analyze whale fossils to identify shared ancestry patterns, trace evolutionary changes driven by natural selection for aquatic life, and understand extinction of transitional forms. The activity uses authentic fossil evidence to demonstrate all three required components.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "ESS.2.1",
+                        description: "Use relative dating principles to interpret the sequence of events in Earth's history.",
+                        alignment: "Students apply superposition and stratigraphic principles to sequence whale fossils chronologically, connecting geological time concepts to evolutionary analysis.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "BIO.7.1",
+                        description: "Analyze and interpret scientific evidence to support claims about evolutionary relationships among organisms.",
+                        alignment: "Students analyze morphological evidence from fossils to infer evolutionary relationships and test hypotheses about whale ancestry using stratigraphic data.",
+                        coverage: "full"
+                    }
+                ]
+            },
+            ngss: {
+                title: "Next Generation Science Standards (NGSS)",
+                standards: [
+                    {
+                        code: "HS-LS4-1",
+                        description: "Communicate scientific information that common ancestry and biological evolution are supported by multiple lines of empirical evidence.",
+                        alignment: "Students analyze fossil evidence for whale evolution, demonstrating how morphological and stratigraphic data support common ancestry and evolutionary change over geological time.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "HS-LS4-2",
+                        description: "Construct an explanation based on evidence that the process of evolution primarily results from natural selection.",
+                        alignment: "Students construct explanations for how natural selection for aquatic lifestyle drove the evolutionary changes observed in whale fossil sequence.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "HS-ESS1-5",
+                        description: "Evaluate evidence of the past and current movements of continental and oceanic crust and the theory of plate tectonics.",
+                        alignment: "Activity connects to geological time and rock formation concepts, though plate tectonics is not the primary focus.",
+                        coverage: "related"
+                    },
+                    {
+                        code: "HS-LS4-5",
+                        description: "Evaluate the evidence supporting claims that changes in environmental conditions may result in increases in the number of individuals, the emergence of new species, or the extinction of species.",
+                        alignment: "Students explore how environmental changes during whale evolution led to extinction of some lineages while others adapted to new aquatic niches.",
+                        coverage: "partial"
+                    }
+                ]
+            },
+            texas: {
+                title: "Texas Essential Knowledge and Skills (TEKS)",
+                standards: [
+                    {
+                        code: "BIO.7.A",
+                        description: "Analyze and evaluate how evidence of common ancestry among groups is provided by the fossil record, biogeography, and homologous structures.",
+                        alignment: "Students analyze whale fossil evidence for common ancestry, examining homologous structures (limb bones, skull features) that demonstrate evolutionary relationships across the sequence.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "BIO.7.E",
+                        description: "Analyze and evaluate the relationship of natural selection to adaptation and to the development of diversity in and among species.",
+                        alignment: "Students evaluate how natural selection for aquatic adaptation drove diversity in whale lineages and led to extinction of less well-adapted forms.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "ESS.9.A",
+                        description: "Evaluate the significance of structural layers, fossils, and unconformities to the relative dating of sedimentary rock.",
+                        alignment: "Students apply relative dating principles to sequence whale fossils within stratigraphic layers, connecting geological and evolutionary time scales.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "BIO.7.D",
+                        description: "Analyze and evaluate how natural selection produces change in populations, not individuals.",
+                        alignment: "Students analyze how environmental pressures affected whale populations over millions of years, leading to population-level evolutionary changes.",
+                        coverage: "partial"
+                    }
+                ]
+            },
+            california: {
+                title: "California Environmental Principles and Concepts",
+                standards: [
+                    {
+                        code: "HS-LS4-1",
+                        description: "Communicate scientific information that common ancestry and biological evolution are supported by multiple lines of empirical evidence.",
+                        alignment: "Students analyze multiple lines of evidence (morphological, stratigraphic) to support whale evolutionary relationships and common ancestry with land mammals.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "HS-LS4-2",
+                        description: "Construct an explanation based on evidence that the process of evolution primarily results from natural selection.",
+                        alignment: "Students construct evidence-based explanations for how natural selection shaped whale evolution in response to aquatic environmental pressures.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "EP&C.II",
+                        description: "The long-term functioning and health of terrestrial, freshwater, coastal and marine ecosystems are influenced by their relationships with human societies.",
+                        alignment: "Activity connects evolutionary understanding to modern whale conservation and how environmental changes affect evolutionary processes.",
+                        coverage: "related"
+                    }
+                ]
+            },
+            florida: {
+                title: "Florida Standards - Science",
+                standards: [
+                    {
+                        code: "SC.912.L.15.1",
+                        description: "Explain how the scientific theory of evolution is supported by the fossil record, comparative anatomy, comparative embryology, biogeography, molecular biology and observed evolutionary change.",
+                        alignment: "Students analyze fossil record and comparative anatomy evidence supporting whale evolution theory, examining how transitional fossils demonstrate evolutionary change over time.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "SC.912.E.6.4",
+                        description: "Analyze how specific geologic time periods are defined by geologic events, environmental conditions and the fossil record.",
+                        alignment: "Students connect whale fossil evidence to specific geologic time periods and environmental conditions that influenced evolutionary changes.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "SC.912.L.15.13",
+                        description: "Describe the conditions required for natural selection, including overproduction of offspring, inherited variation, and the struggle to survive.",
+                        alignment: "Students analyze how natural selection conditions applied to whale evolution, including competition for aquatic resources and survival advantages of different traits.",
+                        coverage: "partial"
+                    }
+                ]
+            },
+            newyork: {
+                title: "New York State Learning Standards - Science",
+                standards: [
+                    {
+                        code: "HS-LS4-1",
+                        description: "Communicate scientific information that common ancestry and biological evolution are supported by multiple lines of empirical evidence.",
+                        alignment: "Students analyze fossil evidence and morphological data as empirical support for whale evolution and common ancestry with terrestrial mammals.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "HS-LS4-2",
+                        description: "Construct an explanation based on evidence that the process of evolution primarily results from natural selection.",
+                        alignment: "Students construct evidence-based explanations for how natural selection drove major anatomical changes during whale evolution from land to sea.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "MS-ESS1-4",
+                        description: "Construct a scientific explanation based on evidence from rock strata for how the geologic time scale is used to organize Earth's history.",
+                        alignment: "Students use stratigraphic evidence to organize whale evolutionary history within the geological time scale framework.",
+                        coverage: "partial"
+                    }
+                ]
+            },
+            virginia: {
+                title: "Virginia Science Standards of Learning",
+                standards: [
+                    {
+                        code: "BIO.8.a",
+                        description: "Analyze and explain the evidence for evolution through the study of fossils and comparative anatomy.",
+                        alignment: "Students analyze whale fossil evidence and comparative anatomy to understand evolutionary relationships and trace major anatomical changes over geological time.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "BIO.8.b",
+                        description: "Analyze and explain how mutation and natural selection influence the degree of kinship between species as estimated from DNA and protein sequence comparisons.",
+                        alignment: "Students analyze how natural selection shaped whale evolution, though DNA evidence is not the primary focus of this fossil-based investigation.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "ES.13.a",
+                        description: "Interpret the geologic time scale as a framework for Earth's history.",
+                        alignment: "Students place whale evolutionary events within the geologic time scale framework, connecting biological and geological time concepts.",
+                        coverage: "partial"
+                    }
+                ]
+            },
+            northcarolina: {
+                title: "North Carolina Essential Standards - Science",
+                standards: [
+                    {
+                        code: "Bio.3.4.1",
+                        description: "Explain how fossil, biochemical, and anatomical evidence support the theory of evolution.",
+                        alignment: "Students analyze fossil and anatomical evidence from whale evolution to understand how multiple lines of evidence support evolutionary theory.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "Bio.3.4.2",
+                        description: "Explain how natural selection influences the changes in species over time.",
+                        alignment: "Students explain how natural selection for aquatic lifestyle influenced the anatomical changes observed in whale fossil sequence over millions of years.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "EEn.2.1.1",
+                        description: "Explain how processes and forces affect the lithosphere.",
+                        alignment: "Students connect sedimentary rock formation to fossil preservation, understanding how geological processes create the fossil record.",
+                        coverage: "related"
+                    }
+                ]
+            },
+            georgia: {
+                title: "Georgia Standards of Excellence - Science",
+                standards: [
+                    {
+                        code: "SB5.a",
+                        description: "Trace the chronology of natural selection as a mechanism for evolution and relate it to environmental changes.",
+                        alignment: "Students trace whale evolution chronology using fossil evidence and relate evolutionary changes to environmental shifts from terrestrial to aquatic habitats.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "SB5.b",
+                        description: "Explain the history of life in terms of biodiversity, ancestry, and the rates of evolution.",
+                        alignment: "Students examine whale evolutionary history, analyzing how transitional forms demonstrate both common ancestry and varying rates of evolutionary change.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "SES4.c",
+                        description: "Explain how sedimentary rock is formed periodically, embedding plant and animal remains and environmental indicators.",
+                        alignment: "Students understand how whale fossils were preserved in sedimentary sequences that also provide environmental context for evolutionary changes.",
+                        coverage: "partial"
+                    }
+                ]
+            },
+            ohio: {
+                title: "Ohio Learning Standards - Science",
+                standards: [
+                    {
+                        code: "LS.DI.1",
+                        description: "Explain how biological diversity is increased by the origin of species and how it is decreased by the natural process of extinction or by human activities.",
+                        alignment: "Students examine how whale evolution increased biodiversity through adaptive radiation while also understanding how most transitional lineages went extinct.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "LS.EV.2",
+                        description: "Explain how extinction of a species occurs when the environment changes and its adaptive characteristics are insufficient to allow survival.",
+                        alignment: "Students analyze how environmental changes led to extinction of some whale lineages while others possessed adaptive characteristics for survival.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "ES.ESS.4",
+                        description: "The composition and properties of Earth's interior are identified by the behavior of seismic waves.",
+                        alignment: "Students apply geological principles to understand rock layer formation and fossil preservation, though seismic waves are not the focus.",
+                        coverage: "related"
+                    }
+                ]
+            }
+        };
+
+        function showStandards() {
+            const selector = document.getElementById('stateSelector');
+            const display = document.getElementById('standardsDisplay');
+            const selectedState = selector.value;
+            
+            if (!selectedState) {
+                display.innerHTML = "Please select a state to view aligned standards.";
+                return;
+            }
+            
+            const stateData = standardsData[selectedState];
+            let html = `<div class="standards-title">${stateData.title}</div>`;
+            
+            stateData.standards.forEach(standard => {
+                const coverageClass = `${standard.coverage}-coverage`;
+                const coverageText = standard.coverage.charAt(0).toUpperCase() + standard.coverage.slice(1) + ' Coverage';
+                
+                html += `
+                    <div class="standard-item">
+                        <div class="standard-code">
+                            ${standard.code}
+                            <span class="coverage-badge ${coverageClass}">${coverageText}</span>
+                        </div>
+                        <div class="standard-description">${standard.description}</div>
+                        <div class="alignment-note"><strong>Alignment:</strong> ${standard.alignment}</div>
+                    </div>
+                `;
+            });
+            
+            display.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
